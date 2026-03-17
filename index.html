@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agensi Rahasia Kapling | Official Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .comic-shadow { box-shadow: 0 0 60px rgba(0,0,0,0.7); }
+        .glass { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .gradient-text { background: linear-gradient(90deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="bg-[#020617] text-gray-200">
+
+    <nav class="glass fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30">ARK</div>
+                <span class="font-extrabold tracking-tight text-xl uppercase italic">Agensi Rahasia <span class="text-indigo-500">Kapling</span></span>
+            </div>
+            <div class="hidden md:flex gap-8 text-xs font-bold tracking-[0.2em] text-gray-400">
+                <a href="#" class="hover:text-white transition">CHAPTERS</a>
+                <a href="#" class="hover:text-white transition">CHARACTERS</a>
+                <a href="#" class="hover:text-white transition">ABOUT</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="progress-bar" class="fixed top-[72px] left-0 h-1 bg-indigo-500 z-50 transition-all duration-150" style="width: 0%"></div>
+
+    <main class="pt-28 pb-20 px-4">
+        <div class="max-w-3xl mx-auto mb-16 text-center">
+            <h2 class="text-xs font-bold text-indigo-500 uppercase tracking-[0.4em] mb-3">Mission Log: #001</h2>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 tracking-tighter">AGENSY RAHASIA KAPLING</h1>
+            
+            <div class="flex flex-wrap justify-center gap-4 text-gray-400 text-sm mb-8">
+                <span class="flex items-center gap-1"><i data-lucide="user" class="w-4 h-4 text-indigo-400"></i> Rahmat Irawan</span>
+                <span class="flex items-center gap-1"><i data-lucide="user" class="w-4 h-4 text-indigo-400"></i> Satrio</span>
+                <span class="flex items-center gap-1"><i data-lucide="user" class="w-4 h-4 text-indigo-400"></i> Fairul</span>
+                <span class="flex items-center gap-1"><i data-lucide="user" class="w-4 h-4 text-indigo-400"></i> Paris</span>
+            </div>
+        </div>
+
+        <div id="reader" class="max-w-[800px] mx-auto comic-shadow bg-slate-900 rounded-2xl overflow-hidden border border-white/5 p-4 flex flex-col gap-4">
+            </div>
+
+        <div class="max-w-3xl mx-auto mt-20 text-center">
+            <p class="text-gray-500 mb-6 italic">Terima kasih telah membaca!</p>
+            <div class="flex justify-center items-center gap-4">
+                <button class="px-8 py-3 bg-slate-800 hover:bg-slate-700 rounded-full transition font-bold text-sm">PREV</button>
+                <button class="px-12 py-3 bg-indigo-600 hover:bg-indigo-500 rounded-full transition font-bold text-sm text-white shadow-xl shadow-indigo-600/20">NEXT CHAPTER</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-20 border-t border-white/5 bg-black/40 text-center">
+        <h3 class="font-bold text-white mb-4 uppercase tracking-widest text-sm">Tim Produksi</h3>
+        <div class="flex flex-wrap justify-center gap-8 mb-10">
+            <div class="text-center">
+                <p class="text-xs text-gray-500 uppercase mb-1 font-bold">Artist & Editor</p>
+                <p class="text-indigo-400 font-semibold">Rahmat Irawan</p>
+            </div>
+            <div class="text-center">
+                <p class="text-xs text-gray-500 uppercase mb-1 font-bold">Storyline</p>
+                <p class="text-indigo-400 font-semibold">Satrio</p>
+            </div>
+            <div class="text-center">
+                <p class="text-xs text-gray-500 uppercase mb-1 font-bold">Visual Designer</p>
+                <p class="text-indigo-400 font-semibold">Fairul</p>
+            </div>
+            <div class="text-center">
+                <p class="text-xs text-gray-500 uppercase mb-1 font-bold">Publisher</p>
+                <p class="text-indigo-400 font-semibold">Paris</p>
+            </div>
+        </div>
+        <p class="text-gray-600 text-[10px] tracking-widest uppercase">© 2026 Agensi Rahasia Kapling Studio</p>
+    </footer>
+
+    <script>
+        // Memunculkan ikon Lucide
+        lucide.createIcons();
+
+        // --- PENGATURAN GAMBAR ---
+        const totalPages = 5; // <--- GANTI JUMLAH HALAMAN DI SINI (Misalnya 5 halaman, total 6 gambar termasuk team)
+        const folderPath = "img/"; // <--- PASTIKAN FOLDERNYA BERNAMA 'img'
+        const reader = document.getElementById('reader');
+
+        // Tambahkan gambar tim pertama kali
+        const teamImg = document.createElement('img');
+        teamImg.src = `${folderPath}team.jpg`; // <--- PASTIKAN NAMA FILENYA 'team.jpg'
+        teamImg.className = "w-full block opacity-0 transition-opacity duration-700 border border-indigo-500 rounded-lg shadow-lg";
+        teamImg.loading = "lazy";
+        teamImg.onload = () => teamImg.classList.remove('opacity-0');
+        reader.appendChild(teamImg);
+
+        // Loop untuk menambahkan gambar komik lainnya (mulai dari 2.jpg)
+        for (let i = 2; i <= totalPages + 1; i++) {
+            const img = document.createElement('img');
+            img.src = `${folderPath}${i}.jpg`; // Memanggil 2.jpg, 3.jpg, dst
+            img.className = "w-full block opacity-0 transition-opacity duration-700 border-b border-white/5";
+            img.loading = "lazy";
+            img.onload = () => img.classList.remove('opacity-0');
+            reader.appendChild(img);
+        }
+
+        // Progress bar scroll
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+    <script>
+    // Memunculkan ikon Lucide
+    lucide.createIcons();
+
+    // --- PENGATURAN GAMBAR ---
+    const totalPages = 5; // <--- GANTI SESUAI JUMLAH HALAMAN KOMIK (mulai dari halaman 2)
+    const folderPath = "img/"; 
+    const reader = document.getElementById('reader');
+
+    // === GANTI FORMAT DI SINI JIKA BUKAN .jpg ===
+    const FORMAT_FOTO_TIM = ".png"; // Ubah jadi .webp atau .png jika perlu
+    const FORMAT_GAMBAR_KOMIK = ".png"; // Ubah jadi .webp atau .png jika perlu
+    // ===========================================
+
+    // 1. Tambahkan gambar tim pertama kali
+    const teamImg = document.createElement('img');
+    // Mencari file: img/team.png
+    teamImg.src = `${folderPath}team${FORMAT_FOTO_TIM}`; 
+    teamImg.className = "w-full block opacity-0 transition-opacity duration-700 border-b border-indigo-500 rounded-t-2xl";
+    teamImg.loading = "lazy";
+    
+    // Log error jika gambar tim tidak ketemu
+    teamImg.onerror = function() {
+        console.error(`Gagal memuat gambar tim: ${this.src}. Periksa folder 'img', nama file 'team', dan format '${FORMAT_FOTO_TIM}'`);
+        this.style.display = 'none'; // Sembunyikan jika error
+    };
+    
+    teamImg.onload = () => teamImg.classList.remove('opacity-0');
+    reader.appendChild(teamImg);
+
+    // 2. Loop untuk menambahkan gambar komik lainnya (mulai dari 2.png)
+    for (let i = 2; i <= totalPages + 1; i++) {
+        const img = document.createElement('img');
+        // Mencari file: img/2.png, img/3.png, dst
+        img.src = `${folderPath}${i}${FORMAT_GAMBAR_KOMIK}`; 
+        img.className = "w-full block opacity-0 transition-opacity duration-700 border-b border-white/5";
+        img.loading = "lazy";
+
+        // Log error jika gambar komik tidak ketemu
+        img.onerror = function() {
+            console.error(`Gagal memuat gambar komik: ${this.src}. Periksa file nomor '${i}' dan format '${FORMAT_GAMBAR_KOMIK}'`);
+            this.style.display = 'none'; // Sembunyikan jika error
+        };
+
+        img.onload = () => img.classList.remove('opacity-0');
+        reader.appendChild(img);
+    }
+
+    // Progress bar scroll
+    window.onscroll = function() {
+        let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        let scrolled = (winScroll / height) * 100;
+        document.getElementById("progress-bar").style.width = scrolled + "%";
+    };
+</script>
+</body>
+</html>
